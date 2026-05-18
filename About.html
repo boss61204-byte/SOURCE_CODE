@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>About</title>
+
+        <!-- using Tailwind CSS so the page layout is quick and easy -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: '#3B82F6',
+                            secondary: '#1E40AF',
+                            accent: '#10B981',
+                            dark: '#1F2937',
+                            light: '#F9FAFB'
+                        }
+                    }
+                }
+            }
+        </script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="stylesheet" href="Style.css">
+    </head>
+
+
+
+
+
+    <body class="h-screen flex flex-col" >
+
+
+        <header class="bg-white border-b border-gray-200 shadow-sm relative">
+           
+            <div class="container mx-auto px-4 py-3">
+                <div class="flex items-center justify-between">
+                    
+                    <div class="flex items-center space-x-3">
+                        <a href="Home.html" class="flex items-center space-x-2">
+                            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                                <i class="fas fa-map-marked-alt text-white"></i>
+                            </div>
+                            <span class="text-2xl font-bold">GPX<span class="text-primary">Convert</span></span>
+                        </a>
+                    </div>
+                    
+                    <nav class="hidden md:flex items-center space-x-8 text-secondary">
+                        <a href="Home.html" class="hover:text-primary pb-1">
+                            <i class="fas fa-home mr-2"></i>Home
+                        </a>
+                        <a href="About.html" class="hover:text-primary pb-1">
+                            <i class="fas fa-info-circle mr-2"></i>About Us
+                        </a>
+                        <a href="Howtouse.html" class="hover:text-primary pb-1">
+                            <i class="fas fa-question-circle mr-2"></i>How to Use
+                        </a>
+                        <a href="Contact.html" class="hover:text-primary pb-1">
+                            <i class="fas fa-envelope mr-2"></i>Contact Us
+                        </a>
+                        <a href="Support.html" class="hover:text-primary pb-1">
+                            <i class="fas fa-heart mr-2"></i>Support Us
+                        </a>
+                    </nav>
+                    
+                    <div class="md:hidden">
+                        <button id="mobileMenuBtn" class="hover:text-primary p-2 rounded-lg">
+                            <i class="fas fa-bars text-xl"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div id="mobileMenu" class="md:hidden absolute top-full left-0 right-0 bg-white border-t border-gray-200 shadow-lg transform -translate-y-2 opacity-0 transition-all duration-300 ease-out pointer-events-none">
+                <div class="container px-4 py-4">
+                    <div class="flex flex-col space-y-3">
+                        <a href="Home.html" class="flex items-center">
+                            <i class="fas fa-home text-primary mr-3 w-6"></i>
+                            <span class="font-medium">Home</span>
+                        </a>
+                        <a href="About.html" class="flex items-center">
+                            <i class="fas fa-info-circle text-primary mr-3 w-6"></i>
+                            <span class="font-medium">About Us</span>
+                        </a>
+                        <a href="Howtouse.html" class="flex items-center">
+                            <i class="fas fa-question-circle text-primary mr-3 w-6"></i>
+                            <span class="font-medium">How to Use</span>
+                        </a>
+                        <a href="Contact.html" class="flex items-center">
+                            <i class="fas fa-envelope text-primary mr-3 w-6"></i>
+                            <span class="font-medium">Contact Us</span>
+                        </a>
+                        <a href="Support.html" class="flex items-center">
+                            <i class="fas fa-heart text-primary mr-3 w-6"></i>
+                            <span class="font-medium">Support Us</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            
+        </header>
+
+        <!-- page content starts here -->
+        <main class="flex-[7] bg-white flex flex-col items-center justify-center">
+            
+            <div class="items-center p-4 px-20">
+                <h1 class="text-4xl font-bold mb-4">About GPX File Converter</h1>
+            </div>
+
+            <div class="items-center"></div>
+                <p class="text-center px-4 md:px-20 lg:px-40 py-6">GPX file Converter is a way to to convert, analyze, and visualize your GPS data with our powerful tool. This mission was inspired under a Aston university project for final year ComputerScience. 
+                    The project was developed by Aarif Ahmed under the supervison of Philip Weber. The project definition is as follows:</p>
+                <p class="text-center px-4 md:px-20 lg:px-40 py-1">Data analytics: Strava: enhanced analytics and visualization. This project’s intended scope is an attempt at levelling up the free version of the digital app, Strava , by expanding its current paid services onto a web platform that will be free to use. The term levelling up is implied to make the free service better by giving it an equivalent to the premium service, which is also free as opposed to paid. The project provides a secondary use case, for users who have access to a GPX file and want to use it on the site to access its tools, making it a versatile deliverable that has multiple intended purposes.</p>
+                <p class="text-center px-4 md:px-20 lg:px-40 py-1">Strava is an athletic app, consequently, it is used predominantly by athletes and professionals to track and monitor their fitness and health. It provides its users with downloadable files. For example, the GPX  file, so they can keep records of their fitness and geographical data. A benefit of this feature is that the users can use the file as they wish, hence enabling this project to provide a service for existing users. Additionally, users on related platforms such as ‘Garmin’  can also benefit by using their provided files to access the web platform delivered by this project too.</p>
+                <p class="text-center px-4 md:px-20 lg:px-40 py-1">The aim is to extract data from the given files and present it in a visual format on a web platform that users can access for free. The project has 2 main aspects, data analytics and visualisation. The focus of this project is on the front-end application, particularly visualisation. However, the project is not limited to visualisation, and it will incorporate a section called experimental features, in which there will be niche trial features that can be developed in future. This includes different functions that may boost the interactivity and commercial aspect, such as a chat bot function. This makes this project unique and worthy of attention, whilst defining a clear contrast of superiority to the main host app.</p>
+                <p class="text-center px-4 md:px-20 lg:px-40"> </p>
+            </div>
+
+            
+        </main>
+        
+
+        <footer class="flex-[1] basis-0 bg-dark flex flex-col justify-center items-center text-center">
+
+            <div class="flex justify-center space-x-6">
+                <a href="https://x.com/" class="text-gray-300 hover:text-white">
+                    <i class="fab fa-twitter text-xl"></i>
+                </a>
+                <a href="https://www.instagram.com/" class="text-gray-300 hover:text-white">
+                    <i class="fab fa-instagram text-xl"></i>
+                </a>
+                <a href="https://www.facebook.com/" class="text-gray-300 hover:text-white">
+                    <i class="fab fa-facebook text-xl"></i>
+                </a>
+            </div>
+         
+
+            <div class="flex-1 flex items-center justify-center space-x-4 text-white">
+                <a href="Sitemap.html" class="text-sm">Sitemap</a>
+                <p class="text-sm">|</p>
+                <a href="Termsofuse.html" class="text-sm">Terms of Use</a>
+                <p class="text-sm">|</p>
+                <a href="Contact.html" class="text-sm">Contact</a>
+            </div>
+
+            <div class="flex-1 text-white">
+                <p class="text-xs">© 2025 GPX Convert. All rights reserved.</p>
+            </div>
+            
+        </footer>
+
+
+        
+
+
+
+
+
+        
+        <script src="Script.js"></script>
+
+
+    </body>
+
+
+</html>

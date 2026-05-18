@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dashboard</title>
+
+        <!-- using Tailwind CSS so the page layout is quick and easy -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: '#3B82F6',
+                            secondary: '#1E40AF',
+                            accent: '#10B981',
+                            dark: '#1F2937',
+                            light: '#F9FAFB'
+                        }
+                    }
+                }
+            }
+        </script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="stylesheet" href="Style.css">
+        
+        <link rel="stylesheet"href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+
+    </head>
+
+
+
+
+
+    <body class="h-screen flex flex-col" >
+
+
+        <header class="bg-white border-b border-gray-200 shadow-sm relative">
+           
+            <div class="container mx-auto px-4 py-3">
+                <div class="flex items-center justify-between">
+                    
+                    <div class="flex items-center space-x-3">
+                        <a href="Home.html" class="flex items-center space-x-2">
+                            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                                <i class="fas fa-map-marked-alt text-white"></i>
+                            </div>
+                            <span class="text-2xl font-bold">GPX<span class="text-primary">Convert</span></span>
+                        </a>
+                    </div>
+                    
+                    <nav class="hidden md:flex items-center space-x-8 text-secondary">
+                        <a href="Home.html" class="hover:text-primary pb-1">
+                            <i class="fas fa-home mr-2"></i>Home
+                        </a>
+                        <a href="About.html" class="hover:text-primary pb-1">
+                            <i class="fas fa-info-circle mr-2"></i>About Us
+                        </a>
+                        <a href="Howtouse.html" class="hover:text-primary pb-1">
+                            <i class="fas fa-question-circle mr-2"></i>How to Use
+                        </a>
+                        <a href="Contact.html" class="hover:text-primary pb-1">
+                            <i class="fas fa-envelope mr-2"></i>Contact Us
+                        </a>
+                        <a href="Support.html" class="hover:text-primary pb-1">
+                            <i class="fas fa-heart mr-2"></i>Support Us
+                        </a>
+                    </nav>
+                    
+                    <div class="md:hidden">
+                        <button id="mobileMenuBtn" class="hover:text-primary p-2 rounded-lg">
+                            <i class="fas fa-bars text-xl"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div id="mobileMenu" class="md:hidden absolute top-full left-0 right-0 bg-white border-t border-gray-200 shadow-lg transform -translate-y-2 opacity-0 transition-all duration-300 ease-out pointer-events-none">
+                <div class="container px-4 py-4">
+                    <div class="flex flex-col space-y-3">
+                        <a href="Home.html" class="flex items-center">
+                            <i class="fas fa-home text-primary mr-3 w-6"></i>
+                            <span class="font-medium">Home</span>
+                        </a>
+                        <a href="About.html" class="flex items-center">
+                            <i class="fas fa-info-circle text-primary mr-3 w-6"></i>
+                            <span class="font-medium">About Us</span>
+                        </a>
+                        <a href="Howtouse.html" class="flex items-center">
+                            <i class="fas fa-question-circle text-primary mr-3 w-6"></i>
+                            <span class="font-medium">How to Use</span>
+                        </a>
+                        <a href="Contact.html" class="flex items-center">
+                            <i class="fas fa-envelope text-primary mr-3 w-6"></i>
+                            <span class="font-medium">Contact Us</span>
+                        </a>
+                        <a href="Support.html" class="flex items-center">
+                            <i class="fas fa-heart text-primary mr-3 w-6"></i>
+                            <span class="font-medium">Support Us</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            
+        </header>
+
+        <!-- main dashboard content starts here -->
+        <div class="items-center p-4 px-20">
+                <h1 class="text-center text-4xl font-bold">Welcome to your GPX Converter Dashboard</h1>
+                <p class="text-center md:px-20 lg:px-40 pt-4">GPX file Converter is a way to to convert, analyze, and visualize your GPS data with our powerful tool.</p>
+        </div>
+
+
+
+        <main class=" bg-white flex flex-col items-center justify-center p-4">
+            
+
+            <div class=" w-full px-4 grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-4 m-4">
+
+
+                <div class="bg-gray-100 rounded p-4">
+                    <div id="gpxMapContainer" style="height: 100%; width: 100%;"></div>
+                </div>
+
+
+
+                <div class="bg-gray-100 rounded p-4">
+                                        
+                    <div class="h-full w-full px-4 grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-4">
+
+                        <div class="bg-white rounded p-4 w-full h-full items-center">
+                            <canvas id="elevationChart"></canvas>
+                        </div>
+
+                        <div class="bg-white rounded p-4 w-full h-full items-center">
+                            <canvas id="timeZoneChart"></canvas>
+                        </div>
+
+                        <div class="bg-white rounded p-4 w-full h-full items-center">
+                            <canvas id="speedDistanceChart"></canvas>
+                        </div>
+
+                        <div class="bg-white rounded p-4 w-full h-full items-center">
+                            <canvas id="paceChart"></canvas>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div id="Stats1" class="flex-1 bg-gray-100 rounded p-4"></div>
+                    <div id="Stats2" class="flex-1 bg-gray-100 rounded p-4"></div>
+                </div>
+
+
+
+
+
+
+                <div class="flex flex-col md:flex-row gap-4">
+                    
+                    <div id="specialStats" class="flex-1 bg-gray-100 rounded p-4"></div>
+
+
+
+                    <div class="flex-1 bg-white-100 rounded gap-4 flex flex-col">
+
+                        <a href="#" id="advancedCharts" class="flex-1 bg-gray-100 text-black rounded flex items-center justify-center font-bold hover:bg-primary">Advanced Charts</a>
+                        <a href="#" id="downloadPdf" class="flex-1 bg-gray-100 text-black rounded flex items-center justify-center font-bold hover:bg-primary">Download your content</a>
+                        <a href="#" id="ExperimentalFeatures" class="flex-1 bg-gray-100 text-black rounded flex items-center justify-center font-bold hover:bg-primary">Experimental Features</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+
+
+            <div id="advancedChartsSection" class="hidden w-full bg-gray-100 rounded p-4 mt-4">
+
+                <h2 class="text-xl font-bold mb-4 px-2">Advanced Charts</h2>
+
+                <div class="w-full px-4 grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-4">
+
+                    <div class="bg-white rounded p-4 w-full h-full items-center">
+                        <canvas id="heartrateChart"></canvas>
+                    </div>
+
+                    <div class="bg-white rounded p-4 w-full h-full items-center">
+                        <canvas id="cadenceChart"></canvas>
+                    </div>
+
+                    <div class="bg-white rounded p-4 w-full h-full items-center">
+                        <canvas id="tempChart"></canvas>
+                    </div>
+
+                    <div class="bg-white rounded p-4 w-full h-full items-center">
+                        <canvas id="pieChart"></canvas>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="FutureWorkSection" class="hidden w-full bg-gray-100 rounded p-4 mt-4">
+
+                <h2 class="text-xl font-bold mb-2 px-2">Feedback from AI</h2>
+                
+                <div class="bg-white rounded p-4">
+                    <div id="feedback" class="prose max-w-none"></div>
+                </div>
+
+            </div>
+
+
+
+        </main>
+        
+
+        <footer class="flex-[1] basis-0 bg-dark flex flex-col justify-center items-center text-center">
+
+            <div class="flex justify-center space-x-6">
+                <a href="https://x.com/" class="text-gray-300 hover:text-white">
+                    <i class="fab fa-twitter text-xl"></i>
+                </a>
+                <a href="https://www.instagram.com/" class="text-gray-300 hover:text-white">
+                    <i class="fab fa-instagram text-xl"></i>
+                </a>
+                <a href="https://www.facebook.com/" class="text-gray-300 hover:text-white">
+                    <i class="fab fa-facebook text-xl"></i>
+                </a>
+            </div>
+         
+
+            <div class="flex-1 flex items-center justify-center space-x-4 text-white">
+                <a href="Sitemap.html" class="text-sm">Sitemap</a>
+                <p class="text-sm">|</p>
+                <a href="Termsofuse.html" class="text-sm">Terms of Use</a>
+                <p class="text-sm">|</p>
+                <a href="Contact.html" class="text-sm">Contact</a>
+            </div>
+
+            <div class="flex-1 text-white">
+                <p class="text-xs">© 2025 GPX Convert. All rights reserved.</p>
+            </div>
+            
+        </footer>
+
+
+        
+
+
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-gpx/1.5.0/gpx.min.js"></script>
+        <script src="Dashboard.js"></script>
+        <script src="GPX.js"></script>
+        <script src="Script.js"></script>
+
+
+    </body>
+
+
+</html>
